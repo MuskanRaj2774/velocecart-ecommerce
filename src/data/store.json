@@ -1,0 +1,26 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "Lux Resonance Headphones",
+      "price": 549,
+      "description": "High-fidelity wireless audio with adaptive noise cancellation, wrapped in a transcendent minimalist aesthetic.",
+      "image": "/headphone.png"
+    },
+    {
+      "id": "2",
+      "name": "Aero Buds Pro",
+      "price": 249,
+      "description": "Spatial audio enabled true wireless earbuds designed for maximum comfort and a near-invisible footprint.",
+      "image": "/headphone.png"
+    },
+    {
+      "id": "3",
+      "name": "Studio Amp Base",
+      "price": 899,
+      "description": "A precision-crafted digital to analog converter for the most demanding audiophiles.",
+      "image": "/headphone.png"
+    }
+  ],
+  "layout": []
+}
