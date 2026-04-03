@@ -10,13 +10,14 @@ export async function simulateCMSPriceUpdate(productId: string, newPrice: number
   // ISR: Revalidate only the specific tags to update instantly across the site
   // This is the core magic of Incremental Static Regeneration in Next.js!
   revalidateTag('products');
-  revalidatePath(`/product/${productId}`);
-  revalidatePath(`/`);
+  revalidatePath(`/product/${productId}`, 'page');
+  revalidatePath(`/`, 'layout');
 }
 
-export async function simulateCMSLayoutUpdate(newLayout: any[]) {
+export async function simulateCMSLayoutUpdate(newLayout: any[], newContent: any) {
   const { updateLayoutDB } = await import('@/lib/db');
-  await updateLayoutDB(newLayout);
+  await updateLayoutDB(newLayout, newContent);
   revalidateTag('layout');
-  revalidatePath(`/`);
+  revalidateTag('content');
+  revalidatePath(`/`, 'layout');
 }

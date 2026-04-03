@@ -12,15 +12,39 @@
       "name": "Aero Buds Pro",
       "price": 249,
       "description": "Spatial audio enabled true wireless earbuds designed for maximum comfort and a near-invisible footprint.",
-      "image": "/headphone.png"
+      "image": "/aero_buds.png"
     },
     {
       "id": "3",
       "name": "Studio Amp Base",
       "price": 899,
       "description": "A precision-crafted digital to analog converter for the most demanding audiophiles.",
-      "image": "/headphone.png"
+      "image": "/studio_amp.png"
+    },
+    {
+      "id": "4",
+      "name": "Echo Onyx Smart Speaker",
+      "price": 299,
+      "description": "Architectural grade smart speaker featuring deep bass and multi-room audio sync capabilities.",
+      "image": "/smart_speaker.png"
+    },
+    {
+      "id": "5",
+      "name": "Velocity Sub-Zero",
+      "price": 649,
+      "description": "Studio-grade subwoofer engineered to deliver precise, thundering low frequencies.",
+      "image": "/sonic_subwoofer.png"
     }
   ],
-  "layout": []
+  "layout": [
+    { "id": "hero", "type": "HeroSection" },
+    { "id": "countdown", "type": "SalesCountdown" },
+    { "id": "ai-stylist", "type": "StylingAssistant" },
+    { "id": "featured", "type": "FeaturedProducts" },
+    { "id": "newsletter", "type": "NewsletterSection" }
+  ],
+  "content": {
+    "heroTitle": "The sound of tomorrow.",
+    "heroSubtitle": "Experience transcendence with the world's most advanced spatial audio technology. Handcrafted for audio purists."
+  }
 }

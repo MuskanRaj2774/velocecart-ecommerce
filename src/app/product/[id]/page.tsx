@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import ProductAdminOverlay from "@/components/ProductAdminOverlay";
+import CheckoutButton from "@/components/CheckoutButton";
 
 export default async function ProductPage({ params }: { params: { id: string } }) {
   const { id } = await params;
@@ -48,9 +49,7 @@ export default async function ProductPage({ params }: { params: { id: string } }
               <span className="text-5xl font-medium tracking-tight">${product.price.toFixed(2)}</span>
             </div>
             
-            <button className="w-full sm:w-auto px-12 py-5 rounded-full bg-white text-black font-semibold text-lg hover:bg-white/90 hover:scale-105 transition-all duration-300">
-              Add to Cart
-            </button>
+            <CheckoutButton productName={product.name} price={product.price} />
             
             <div className="mt-12 pt-12 border-t border-white/10 grid grid-cols-2 gap-8">
               <div>

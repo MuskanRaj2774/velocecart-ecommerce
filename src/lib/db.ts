@@ -15,9 +15,15 @@ export interface LayoutItem {
   type: string;
 }
 
+export interface StoreContent {
+  heroTitle: string;
+  heroSubtitle: string;
+}
+
 export interface StoreData {
   products: Product[];
   layout: LayoutItem[];
+  content: StoreContent;
 }
 
 const dbPath = path.join(process.cwd(), 'src/data/store.json');
@@ -61,9 +67,19 @@ export const getLayout = unstable_cache(
   { tags: ['layout'] }
 );
 
-export async function updateLayoutDB(newLayout: LayoutItem[]) {
+export const getContent = unstable_cache(
+  async (): Promise<StoreContent> => {
+    const data = await getStoreData();
+    return data.content || { heroTitle: "", heroSubtitle: "" };
+  },
+  ['store-content'],
+  { tags: ['content'] }
+);
+
+export async function updateLayoutDB(newLayout: LayoutItem[], newContent: StoreContent) {
   const data = await fs.readFile(dbPath, 'utf8');
   const store = JSON.parse(data) as StoreData;
   store.layout = newLayout;
+  store.content = newContent;
   await fs.writeFile(dbPath, JSON.stringify(store, null, 2));
 }
